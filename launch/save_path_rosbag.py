@@ -41,9 +41,10 @@ def generate_launch_description():
     ros_bag_node = ExecuteProcess(
         cmd=[
             'ros2', 'bag', 'play', 
-            os.path.expanduser('~/Documents/ros2_bag_file/tsukuba1026_1729919458'),
+            os.path.expanduser('~/Documents/map_gnss_20261205_153103'),
             '--rate', '30.0',
-            '--remap', '/ublox/fix:=/ublox_gps_node/fix'
+            '--remap', '/ublox/fix:=/ublox_gps_node/fix',
+            '--topics', '/ublox_gps_node/fix', '/tf_static'
         ],
         output='screen'
     )
